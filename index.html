@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NASAXY - Explore planets, galaxies, asteroids and the universe.">
+<title>NASAXY | Beyond the Universe</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#030711;color:white;font-family:Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 7%;background:#080f20;border-bottom:1px solid #1c3454}
+.logo{font-size:27px;font-weight:900;letter-spacing:3px;color:#48dfff}
+nav a{color:white;text-decoration:none;margin-left:15px;font-size:14px}
+.hero{min-height:78vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px 18px;background:linear-gradient(#03071188,#030711dd),url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1600') center/cover}
+.hero h1{font-size:clamp(42px,9vw,85px);margin:0;text-shadow:0 0 30px #168fff}
+.hero h1 span{color:#48dfff}
+.hero p{max-width:650px;line-height:1.8;color:#d0dcec}
+.btn{display:inline-block;padding:14px 25px;background:#39c9ed;color:#00121d;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:18px}
+section{padding:55px 7%}
+h2{color:#48dfff;font-size:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#0d1b30;border:1px solid #203c60;padding:23px;border-radius:15px;transition:.2s}
+.card:hover{transform:translateY(-5px);border-color:#48dfff}
+.card p{color:#b5c7df;line-height:1.7}
+.card a{color:#48dfff;text-decoration:none}
+.planet{font-size:45px}
+#apod img{width:100%;max-height:420px;object-fit:cover;border-radius:12px}
+#apod p{line-height:1.8;color:#c4d3e6}
+footer{text-align:center;padding:28px;color:#8ca5c4;border-top:1px solid #203c60}
+@media(max-width:600px){nav a{margin-left:8px;font-size:12px}.hero{min-height:65vh}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">NASAXY</div>
+<nav>
+<a href="#explore">Explore</a>
+<a href="#discover">Discover</a>
+<a href="#missions">Missions</a>
+</nav>
+</header>
+
+<main>
+<div class="hero">
+<h1>BEYOND <span>THE UNIVERSE</span></h1>
+<p>Explore distant galaxies, discover planets, investigate asteroids and experience the wonders of space.</p>
+<a class="btn" href="#explore">START EXPLORING</a>
+</div>
+
+<section id="explore">
+<h2>Explore Space</h2>
+<div class="grid">
+<div class="card">
+<div class="planet">🌍</div>
+<h3>Solar System</h3>
+<p>Discover planets, moons and our cosmic neighborhood.</p>
+<a href="https://science.nasa.gov/solar-system/" target="_blank">Explore →</a>
+</div>
+<div class="card">
+<div class="planet">🌌</div>
+<h3>Galaxies</h3>
+<p>Travel through the fascinating world of distant galaxies.</p>
+<a href="https://science.nasa.gov/universe/galaxies/" target="_blank">Discover →</a>
+</div>
+<div class="card">
+<div class="planet">☄️</div>
+<h3>Asteroids</h3>
+<p>Learn about near-Earth objects and asteroid science.</p>
+<a href="https://cneos.jpl.nasa.gov/" target="_blank">Track objects →</a>
+</div>
+<div class="card">
+<div class="planet">🪐</div>
+<h3>Exoplanets</h3>
+<p>Discover planets orbiting stars beyond our Sun.</p>
+<a href="https://science.nasa.gov/exoplanets/" target="_blank">Explore →</a>
+</div>
+</div>
+</section>
+
+<section id="discover">
+<h2>Today's Astronomy Picture</h2>
+<div class="card" id="apod">
+<p id="status">Loading astronomy picture...</p>
+</div>
+</section>
+
+<section id="missions">
+<h2>Space Exploration Missions</h2>
+<div class="grid">
+<div class="card">
+<h3>🚀 Space Missions</h3>
+<p>Explore spacecraft, missions and scientific discoveries.</p>
+<a href="https://science.nasa.gov/missions/" target="_blank">View missions →</a>
+</div>
+<div class="card">
+<h3>🛰️ NASA Eyes</h3>
+<p>Explore interactive visualizations of spacecraft and planets.</p>
+<a href="https://science.nasa.gov/eyes/" target="_blank">Launch →</a>
+</div>
+<div class="card">
+<h3>🔭 Telescope Explorer</h3>
+<p>Explore opportunities to request real astronomical observations.</p>
+<a href="https://mo-www.cfa.harvard.edu/OWN/" target="_blank">Visit telescope network →</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<strong>NASAXY</strong> © 2026<br><br>
+Independent educational space exploration project. Not affiliated with NASA.
+</footer>
+
+<script>
+async function loadPicture(){
+const status=document.getElementById("status");
+try{
+const response=await fetch("https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY");
+if(!response.ok)throw new Error("API unavailable");
+const data=await response.json();
+status.innerHTML="";
+const title=document.createElement("h3");
+title.textContent=data.title||"Astronomy Picture";
+status.appendChild(title);
+if(data.media_type==="image"&&data.url){
+const img=document.createElement("img");
+img.src=data.url;
+img.alt=data.title||"Astronomy picture";
+status.appendChild(img);
+}
+const explanation=document.createElement("p");
+explanation.textContent=data.explanation||"Explore today's astronomy discovery.";
+status.appendChild(explanation);
+}catch(error){
+status.textContent="Astronomy picture is temporarily unavailable. Explore NASA's official picture archive.";
+const link=document.createElement("a");
+link.href="https://apod.nasa.gov/apod/astropix.html";
+link.target="_blank";
+link.textContent="Open Astronomy Picture of the Day →";
+link.style.color="#48dfff";
+status.appendChild(link);
+}
+}
+loadPicture();
+</script>
+
+</body>
+</html>
